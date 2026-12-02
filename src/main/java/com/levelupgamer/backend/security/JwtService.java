@@ -12,6 +12,7 @@ import org.springframework.stereotype.Service;
 import javax.crypto.SecretKey;
 import java.util.Date;
 import java.util.Optional;
+import java.util.UUID;
 
 @Service
 public class JwtService {
@@ -27,11 +28,13 @@ public class JwtService {
         return Keys.hmacShaKeyFor(bytes);
     }
 
-    public String generarToken(Usuario usuario) {
+    public String generarToken(Usuario usuario, String familia) {
 
         return Jwts.builder()
                 .subject(usuario.getId().toString())
                 .claim("rol", usuario.getRol().name())
+                .claim("sesion", familia)
+                .id(UUID.randomUUID().toString())
                 .issuedAt(new Date())
                 .expiration(new Date(
                     System.currentTimeMillis() + expiration))
@@ -48,11 +51,16 @@ public class JwtService {
                 .getPayload();
     }
 
-    public Optional<Long> extraerUsuario(String token) {
+    public Optional<Acceso> extraerAcceso(String token) {
         try {
-            return Optional.of(Long.valueOf(extraerClaims(token).getSubject()));
+            Claims datos = extraerClaims(token);
+            String familia = datos.get("sesion", String.class);
+            if (familia == null) return Optional.empty();
+            return Optional.of(new Acceso(Long.valueOf(datos.getSubject()), familia));
         } catch (JwtException | IllegalArgumentException error) {
             return Optional.empty();
         }
     }
+
+    public record Acceso(Long id, String familia) {}
 }

@@ -6,6 +6,7 @@ import com.levelupgamer.backend.security.JwtService;
 import com.levelupgamer.backend.service.SesionService;
 import com.levelupgamer.backend.service.UsuarioService;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.*;
@@ -28,7 +29,9 @@ public class AuthController {
         this.cookieSegura = cookieSegura;
     }
 
-    @Operation(summary = "Registrar una cuenta cliente", security = {})
+    @Operation(summary = "Registrar una cuenta cliente")
+    @ApiResponse(responseCode = "201", description = "Cliente registrado")
+    @ApiResponse(responseCode = "400", description = "Datos inválidos o duplicados")
     @PostMapping("/registro")
     public ResponseEntity<String> registrar(@Valid @RequestBody RegistroRequest datos) {
         try {
@@ -40,24 +43,25 @@ public class AuthController {
     }
 
     @Operation(summary = "Iniciar sesion y emitir JWT")
-    @PostMapping("/login")
+    @ApiResponse(responseCode = "401", description = "Credenciales incorrectas")
+    @PostMapping(value = "/login", consumes = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<LoginResponse> login(@Valid @RequestBody LoginRequest datos,
-            @RequestHeader("X-Sesion") String origen,
             @CookieValue(name = COOKIE, required = false) String anterior) {
         Usuario usuario = usuarios.login(datos);
         sesiones.cerrar(anterior);
-        return autenticado(usuario, sesiones.crear(usuario));
+        return autenticado(sesiones.crear(usuario));
     }
 
     @Operation(summary = "Renovar el JWT y rotar la cookie")
+    @ApiResponse(responseCode = "401", description = "Cookie vencida, inválida o consumida")
     @PostMapping("/renovar")
     public ResponseEntity<LoginResponse> renovar(@CookieValue(name = COOKIE, required = false) String token,
                                                   @RequestHeader("X-Sesion") String origen) {
-        var renovacion = sesiones.renovar(token);
-        return autenticado(renovacion.usuario(), renovacion.token());
+        return autenticado(sesiones.renovar(token));
     }
 
-    @Operation(summary = "Revocar la renovacion de la sesion")
+    @Operation(summary = "Revocar la sesión y sus JWT de acceso")
+    @ApiResponse(responseCode = "204", description = "Sesión cerrada")
     @PostMapping("/salir")
     public ResponseEntity<Void> salir(@CookieValue(name = COOKIE, required = false) String token,
                                       @RequestHeader("X-Sesion") String origen) {
@@ -65,10 +69,11 @@ public class AuthController {
         return ResponseEntity.noContent().header(HttpHeaders.SET_COOKIE, cookie("", 0)).build();
     }
 
-    private ResponseEntity<LoginResponse> autenticado(Usuario usuario, String token) {
+    private ResponseEntity<LoginResponse> autenticado(SesionService.Renovacion acceso) {
+        Usuario usuario = acceso.usuario();
         return ResponseEntity.ok().cacheControl(CacheControl.noStore())
-            .header(HttpHeaders.SET_COOKIE, cookie(token, SesionService.DURACION.toSeconds()))
-            .body(new LoginResponse(jwt.generarToken(usuario), usuario.getNombre(), usuario.getCorreo(),
+            .header(HttpHeaders.SET_COOKIE, cookie(acceso.token(), Math.max(1, acceso.restante().toSeconds())))
+            .body(new LoginResponse(jwt.generarToken(usuario, acceso.familia()), usuario.getNombre(), usuario.getCorreo(),
                 usuario.getRol().name()));
     }
 

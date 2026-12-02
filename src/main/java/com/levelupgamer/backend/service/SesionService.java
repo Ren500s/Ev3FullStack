@@ -15,6 +15,7 @@ import java.time.Duration;
 import java.time.Instant;
 import java.util.Base64;
 import java.util.HexFormat;
+import java.util.UUID;
 
 @Service
 public class SesionService {
@@ -27,9 +28,9 @@ public class SesionService {
     }
 
     @Transactional
-    public String crear(Usuario usuario) {
+    public Renovacion crear(Usuario usuario) {
         repositorio.deleteByVencimientoBefore(Instant.now());
-        return guardar(usuario, Instant.now().plus(DURACION));
+        return guardar(usuario, UUID.randomUUID().toString(), Instant.now().plus(DURACION));
     }
 
     @Transactional
@@ -39,24 +40,25 @@ public class SesionService {
         if (!anterior.getVencimiento().isAfter(Instant.now()) || repositorio.consumir(huella) != 1) {
             throw sesionInvalida();
         }
-        return new Renovacion(anterior.getUsuario(), guardar(anterior.getUsuario(), anterior.getVencimiento()));
+        return guardar(anterior.getUsuario(), anterior.getFamilia(), anterior.getVencimiento());
     }
 
     @Transactional
     public void cerrar(String token) {
-        if (token != null) repositorio.consumir(calcularHuella(token));
+        if (token != null && token.matches("[A-Za-z0-9_-]{43}")) repositorio.consumir(calcularHuella(token));
     }
 
-    private String guardar(Usuario usuario, Instant vencimiento) {
+    private Renovacion guardar(Usuario usuario, String familia, Instant vencimiento) {
         byte[] bytes = new byte[32];
         azar.nextBytes(bytes);
         String token = Base64.getUrlEncoder().withoutPadding().encodeToString(bytes);
         Sesion sesion = new Sesion();
         sesion.setHuella(calcularHuella(token));
         sesion.setUsuario(usuario);
+        sesion.setFamilia(familia);
         sesion.setVencimiento(vencimiento);
         repositorio.save(sesion);
-        return token;
+        return new Renovacion(usuario, token, familia, Duration.between(Instant.now(), vencimiento));
     }
 
     private String calcularHuella(String token) {
@@ -73,5 +75,5 @@ public class SesionService {
         return new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Sesion vencida o invalida");
     }
 
-    public record Renovacion(Usuario usuario, String token) {}
+    public record Renovacion(Usuario usuario, String token, String familia, Duration restante) {}
 }

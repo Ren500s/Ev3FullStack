@@ -13,6 +13,9 @@ public class Sesion {
     @Id
     private String huella;
 
+    @Column(nullable = false, unique = true, length = 36)
+    private String familia;
+
     @ManyToOne(optional = false)
     private Usuario usuario;
 

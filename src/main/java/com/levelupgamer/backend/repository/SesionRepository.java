@@ -11,6 +11,8 @@ public interface SesionRepository extends JpaRepository<Sesion, String> {
     @Query("delete from Sesion s where s.huella = :huella")
     int consumir(String huella);
 
+    boolean existsByFamiliaAndUsuarioIdAndVencimientoAfter(String familia, Long id, Instant fecha);
+
     void deleteByVencimientoBefore(Instant fecha);
     void deleteByUsuarioId(Long id);
 }

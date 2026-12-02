@@ -1,6 +1,8 @@
 package com.levelupgamer.backend.security;
 
 import com.levelupgamer.backend.repository.UsuarioRepository;
+import com.levelupgamer.backend.repository.SesionRepository;
+import java.time.Instant;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -17,10 +19,12 @@ import java.util.List;
 public class JwtAuthenticationFilter extends OncePerRequestFilter {
     private final JwtService jwt;
     private final UsuarioRepository usuarios;
+    private final SesionRepository sesiones;
 
-    public JwtAuthenticationFilter(JwtService jwt, UsuarioRepository usuarios) {
+    public JwtAuthenticationFilter(JwtService jwt, UsuarioRepository usuarios, SesionRepository sesiones) {
         this.jwt = jwt;
         this.usuarios = usuarios;
+        this.sesiones = sesiones;
     }
 
     @Override
@@ -28,7 +32,9 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
             throws ServletException, IOException {
         String encabezado = solicitud.getHeader("Authorization");
         if (encabezado != null && encabezado.startsWith("Bearer ")) {
-            jwt.extraerUsuario(encabezado.substring(7)).flatMap(usuarios::findById).ifPresent(usuario -> {
+            jwt.extraerAcceso(encabezado.substring(7))
+                .filter(acceso -> sesiones.existsByFamiliaAndUsuarioIdAndVencimientoAfter(acceso.familia(), acceso.id(), Instant.now()))
+                .flatMap(acceso -> usuarios.findById(acceso.id())).ifPresent(usuario -> {
                 var permisos = List.of(new SimpleGrantedAuthority("ROLE_" + usuario.getRol().name()));
                 var autenticacion = new UsernamePasswordAuthenticationToken(usuario.getCorreo(), null, permisos);
                 SecurityContextHolder.getContext().setAuthentication(autenticacion);
