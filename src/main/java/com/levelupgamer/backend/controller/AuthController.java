@@ -1,6 +1,8 @@
 package com.levelupgamer.backend.controller;
 
 import com.levelupgamer.backend.dto.RegistroRequest;
+import com.levelupgamer.backend.dto.LoginRequest;
+import com.levelupgamer.backend.model.Usuario;
 import com.levelupgamer.backend.service.UsuarioService;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
@@ -24,12 +26,27 @@ public class AuthController {
             usuarioService.registrar(request);
 
             return ResponseEntity.status(201)
-                    .body("Usuario registrado correctamente");
+                .body("Usuario registrado correctamente");
 
         } catch (IllegalArgumentException e) {
-
             return ResponseEntity.badRequest()
-                    .body(e.getMessage());
+                .body(e.getMessage());
+        }
+    }
+
+    @PostMapping("/login")
+    public ResponseEntity<String> login(
+            @Valid @RequestBody LoginRequest request) {
+
+        try {
+            Usuario usuario = usuarioService.login(request);
+
+            return ResponseEntity.ok(
+                "Bienvenido " + usuario.getNombre());
+
+        } catch (IllegalArgumentException e) {
+            return ResponseEntity.status(401)
+                .body(e.getMessage());
         }
     }
 }
