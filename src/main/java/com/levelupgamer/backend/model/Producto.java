@@ -17,8 +17,11 @@ public class Producto {
     private int precio;
     private int stock;
     private Integer stockCritico;
-    @Column(nullable = false)
-    private String categoria;
+    @ManyToOne(optional = false)
+    @JoinColumn(name = "categoria_nombre", nullable = false)
+    private Categoria categoria;
+    @Column(nullable = false, columnDefinition = "boolean default true")
+    private boolean activo = true;
     @Column(length = 1000)
     private String descripcion;
     @Column(length = 500)

@@ -10,6 +10,7 @@ public record UsuarioDatos(Long id, @NotBlank @Size(max = 50) String nombre,
     @Size(max = 12) String run, @Size(max = 100) String apellidos,
     @Past LocalDate fechaNacimiento, @Size(max = 100) String region,
     @Size(max = 100) String comuna, @Size(max = 300) String direccion,
+    @com.fasterxml.jackson.annotation.JsonProperty(access = com.fasterxml.jackson.annotation.JsonProperty.Access.WRITE_ONLY)
     @Size(min = 4, max = 10)
     @io.swagger.v3.oas.annotations.media.Schema(accessMode = io.swagger.v3.oas.annotations.media.Schema.AccessMode.WRITE_ONLY)
     String password) {

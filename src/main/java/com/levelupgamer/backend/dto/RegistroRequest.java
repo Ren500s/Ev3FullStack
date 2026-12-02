@@ -11,10 +11,12 @@ import lombok.Setter;
 public class RegistroRequest {
 
     @NotBlank(message = "El nombre es obligatorio")
+    @Size(max = 50)
     private String nombre;
 
     @NotBlank(message = "El correo es obligatorio")
     @Email(message = "El correo no es válido")
+    @Size(max = 100)
     private String correo;
 
     @NotBlank(message = "La contraseña es obligatoria")

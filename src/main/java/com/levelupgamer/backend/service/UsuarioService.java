@@ -12,6 +12,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import java.util.List;
 import java.util.Locale;
+import java.time.LocalDate;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.web.server.ResponseStatusException;
 import org.springframework.http.HttpStatus;
@@ -52,6 +53,10 @@ public class UsuarioService {
 
     public void registrar(RegistroRequest request) {
 
+        validarRun(request.getRun());
+        if (request.getFechaNacimiento() != null && request.getFechaNacimiento().isAfter(LocalDate.now().minusYears(18))) {
+            throw new IllegalArgumentException("Debes tener al menos 18 años");
+        }
         if (usuarioRepository.existsByCorreo(normalizar(request.getCorreo()))) {
             throw new IllegalArgumentException(
                 "El correo ya está registrado");
@@ -64,7 +69,7 @@ public class UsuarioService {
         usuario.setPassword(
             passwordEncoder.encode(request.getPassword()));
         usuario.setRol(Rol.CLIENTE);
-        usuario.setRun(request.getRun() == null ? null : request.getRun().strip().toUpperCase(Locale.ROOT));
+        usuario.setRun(normalizarRun(request.getRun()));
         usuario.setApellidos(request.getApellidos());
         usuario.setFechaNacimiento(request.getFechaNacimiento());
         usuario.setRegion(request.getRegion());
@@ -115,7 +120,12 @@ public class UsuarioService {
         usuario.setNombre(datos.nombre().strip());
         usuario.setCorreo(correo);
         usuario.setRol(datos.rol());
-        usuario.setRun(datos.run() == null || datos.run().isBlank() ? null : datos.run().strip().toUpperCase(Locale.ROOT));
+        try {
+            validarRun(datos.run());
+        } catch (IllegalArgumentException error) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, error.getMessage());
+        }
+        usuario.setRun(normalizarRun(datos.run()));
         usuario.setApellidos(datos.apellidos());
         usuario.setFechaNacimiento(datos.fechaNacimiento());
         usuario.setRegion(datos.region());
@@ -141,6 +151,27 @@ public class UsuarioService {
             usuarioRepository.flush();
         } catch (DataIntegrityViolationException error) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "El usuario tiene órdenes registradas");
+        }
+    }
+
+    private String normalizarRun(String run) {
+        return run == null || run.isBlank() ? null : run.strip().toUpperCase(Locale.ROOT);
+    }
+
+    private void validarRun(String valor) {
+        String run = normalizarRun(valor);
+        if (run == null) return;
+        if (!run.matches("[0-9]{6,8}[0-9K]")) {
+            throw new IllegalArgumentException("Ingresa un RUN válido sin puntos ni guion");
+        }
+        int suma = 0;
+        for (int indice = run.length() - 2, factor = 2; indice >= 0; indice--, factor = factor == 7 ? 2 : factor + 1) {
+            suma += Character.digit(run.charAt(indice), 10) * factor;
+        }
+        int digito = 11 - suma % 11;
+        char esperado = digito == 11 ? '0' : digito == 10 ? 'K' : Character.forDigit(digito, 10);
+        if (run.charAt(run.length() - 1) != esperado) {
+            throw new IllegalArgumentException("El dígito verificador del RUN es inválido");
         }
     }
 

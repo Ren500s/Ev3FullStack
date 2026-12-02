@@ -47,7 +47,7 @@ public class OrdenService {
                     throw new ResponseStatusException(HttpStatus.CONFLICT, "Stock insuficiente para " + producto.getNombre());
                 }
                 producto.setStock(producto.getStock() - cantidad);
-                orden.getProductos().add(new DetalleOrden(producto.getId(), producto.getNombre(), producto.getPrecio(), cantidad));
+                orden.getProductos().add(new DetalleOrden(producto, producto.getNombre(), producto.getPrecio(), cantidad));
                 total = Math.addExact(total, (long) producto.getPrecio() * cantidad);
             }
             orden.setTotal(total);
