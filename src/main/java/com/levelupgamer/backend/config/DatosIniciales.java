@@ -28,7 +28,7 @@ public class DatosIniciales {
             String correoAdmin = correo.strip().toLowerCase(Locale.ROOT);
             if (!correoAdmin.isEmpty() && !clave.isBlank() && !usuarios.existeCorreo(correoAdmin)) {
                 usuarios.guardar(null, new UsuarioDatos(null, "Administrador", correoAdmin, Rol.ADMIN,
-                    null, null, null, null, null, null, clave), "");
+                    null, null, null, null, null, null, clave));
             }
         };
     }

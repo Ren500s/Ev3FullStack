@@ -105,18 +105,14 @@ public class UsuarioService {
     }
 
     @Transactional
-    public UsuarioDatos guardar(Long id, UsuarioDatos datos, String correoActual) {
+    public UsuarioDatos guardar(Long id, UsuarioDatos datos) {
         Usuario usuario = id == null ? new Usuario() : obtener(id);
         String correo = normalizar(datos.correo());
-        boolean cambioCorreo = !correo.equals(usuario.getCorreo());
-        if (correoActual.equals(usuario.getCorreo()) && (cambioCorreo || datos.rol() != Rol.ADMIN)) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Conserva el correo y rol de tu cuenta");
-        }
         boolean cambioClave = datos.password() != null && !datos.password().isBlank();
         if (id == null && !cambioClave) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Ingresa una contraseña");
         }
-        if (id != null && (cambioCorreo || cambioClave)) sesiones.deleteByUsuarioId(id);
+        if (id != null && cambioClave) sesiones.deleteByUsuarioId(id);
         usuario.setNombre(datos.nombre().strip());
         usuario.setCorreo(correo);
         usuario.setRol(datos.rol());
@@ -140,11 +136,8 @@ public class UsuarioService {
     }
 
     @Transactional
-    public void eliminar(Long id, String correoActual) {
+    public void eliminar(Long id) {
         Usuario usuario = obtener(id);
-        if (correoActual.equals(usuario.getCorreo())) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "No puedes eliminar tu propia cuenta");
-        }
         sesiones.deleteByUsuarioId(id);
         usuarioRepository.delete(usuario);
         try {

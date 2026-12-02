@@ -138,6 +138,19 @@ class BackendApplicationTests {
         mvc.perform(get(API + "/productos/" + id)).andExpect(status().isNotFound());
         mvc.perform(get("/v3/api-docs")).andExpect(status().isOk())
             .andExpect(jsonPath("$.paths['/api/v1/productos'].post").exists());
+
+        Long idAdmin = repositorio.findByCorreo("admin@gmail.com").orElseThrow().getId();
+        String cambioPropio = """
+            {"nombre":"Admin actualizado","correo":"admin.actualizado@gmail.com","rol":"ADMIN"}
+            """;
+        mvc.perform(put(API + "/usuarios/" + idAdmin).header("Authorization", admin)
+                .contentType("application/json").content(cambioPropio)).andExpect(status().isOk());
+        mvc.perform(get(API + "/usuarios/perfil").header("Authorization", admin))
+            .andExpect(status().isOk()).andExpect(jsonPath("$.correo").value("admin.actualizado@gmail.com"));
+        mvc.perform(delete(API + "/usuarios/" + idAdmin).header("Authorization", admin))
+            .andExpect(status().isNoContent());
+        mvc.perform(get(API + "/usuarios/perfil").header("Authorization", admin))
+            .andExpect(status().isUnauthorized());
     }
 
     private void registrar(String correo) throws Exception {
@@ -148,7 +161,7 @@ class BackendApplicationTests {
 
     private void crearUsuario(String correo, Rol rol) {
         usuarios.guardar(null, new UsuarioDatos(null, "Prueba", correo, rol, null, null,
-            null, null, null, null, "prueba123"), "");
+            null, null, null, null, "prueba123"));
     }
 
     private ResultActions login(String correo) throws Exception {

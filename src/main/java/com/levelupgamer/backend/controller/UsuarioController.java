@@ -38,19 +38,18 @@ public class UsuarioController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public UsuarioDatos crear(@Valid @RequestBody UsuarioDatos datos, Authentication autenticacion) {
-        return usuarios.guardar(null, datos, autenticacion.getName());
+    public UsuarioDatos crear(@Valid @RequestBody UsuarioDatos datos) {
+        return usuarios.guardar(null, datos);
     }
 
     @PutMapping("/{id}")
-    public UsuarioDatos actualizar(@PathVariable Long id, @Valid @RequestBody UsuarioDatos datos,
-                                    Authentication autenticacion) {
-        return usuarios.guardar(id, datos, autenticacion.getName());
+    public UsuarioDatos actualizar(@PathVariable Long id, @Valid @RequestBody UsuarioDatos datos) {
+        return usuarios.guardar(id, datos);
     }
 
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void eliminar(@PathVariable Long id, Authentication autenticacion) {
-        usuarios.eliminar(id, autenticacion.getName());
+    public void eliminar(@PathVariable Long id) {
+        usuarios.eliminar(id);
     }
 }
