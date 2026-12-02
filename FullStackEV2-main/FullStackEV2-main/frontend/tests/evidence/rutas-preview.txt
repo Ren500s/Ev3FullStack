@@ -1,0 +1,9 @@
+﻿/login HTTP 200
+/registro HTTP 200
+/cuenta HTTP 200
+/carrito HTTP 200
+/checkout HTTP 200
+/checkout/orden/1 HTTP 200
+/admin HTTP 200
+/admin/productos HTTP 200
+/admin/usuarios HTTP 200

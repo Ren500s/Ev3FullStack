@@ -1,0 +1,152 @@
+[
+  {
+    "id": "catan",
+    "nombre": "Catan",
+    "precio": 29990,
+    "stock": 20,
+    "stockCritico": 5,
+    "categoria": "Juegos",
+    "descripcion": "Juego de estrategia donde los jugadores compiten por colonizar la isla de Catan. Ideal para compartir con amigos o familia.",
+    "imagen": "/img/catan.jpg"
+  },
+  {
+    "id": "carcassonne",
+    "nombre": "Carcassonne",
+    "precio": 24990,
+    "stock": 15,
+    "stockCritico": 5,
+    "categoria": "Juegos",
+    "descripcion": "Construye un paisaje medieval colocando fichas de ciudades, caminos y campos. Un juego de estrategia para compartir.",
+    "imagen": "/img/carcassonne.jpg"
+  },
+  {
+    "id": "ps5",
+    "nombre": "PlayStation 5",
+    "precio": 549990,
+    "stock": 8,
+    "stockCritico": 3,
+    "categoria": "Consolas",
+    "descripcion": "Disfruta tus juegos favoritos con gráficos envolventes y tiempos de carga rápidos. Incluye un control DualSense.",
+    "imagen": "/img/playstation5.jpg"
+  },
+  {
+    "id": "silla",
+    "nombre": "Silla Gamer Secretlab Titan",
+    "precio": 349990,
+    "stock": 6,
+    "stockCritico": 2,
+    "categoria": "Sillas Gamer",
+    "descripcion": "Completa tu espacio gamer con una silla de respaldo reclinable y apoyabrazos ajustables para mayor comodidad.",
+    "imagen": "/img/silla-gamer.jpg"
+  },
+  {
+    "id": "mouse",
+    "nombre": "Mouse Gamer Logitech G502 HERO",
+    "precio": 49990,
+    "stock": 25,
+    "stockCritico": 5,
+    "categoria": "Accesorios",
+    "descripcion": "Mejora el control en tus partidas con un mouse de alta precisión y botones personalizables.",
+    "imagen": "/img/mouse-logitech.jpg"
+  },
+  {
+    "id": "audifonos",
+    "nombre": "Auriculares Gamer HyperX Cloud II",
+    "precio": 79990,
+    "stock": 12,
+    "stockCritico": 4,
+    "categoria": "Accesorios",
+    "descripcion": "Disfruta tus partidas con almohadillas cómodas y un micrófono desmontable para comunicarte con tu equipo.",
+    "imagen": "/img/audifonos-hyperx.jpg"
+  },
+  {
+    "id": "ps5-1tb",
+    "nombre": "Consola PlayStation 5 1TB",
+    "precio": 549990,
+    "stock": 10,
+    "stockCritico": 2,
+    "categoria": "Consolas",
+    "descripcion": "Consola de última generación con juegos en 4K.",
+    "imagen": "/img/ps5.jpeg"
+  },
+  {
+    "id": "control-pro",
+    "nombre": "Control Inalámbrico Pro",
+    "precio": 64990,
+    "stock": 10,
+    "stockCritico": 2,
+    "categoria": "Accesorios",
+    "descripcion": "Control ergonómico con vibración y batería de larga duración.",
+    "imagen": "/img/control.jpeg"
+  },
+  {
+    "id": "teclado-rgb",
+    "nombre": "Teclado Mecánico RGB",
+    "precio": 59990,
+    "stock": 10,
+    "stockCritico": 2,
+    "categoria": "Accesorios",
+    "descripcion": "Switches mecánicos e iluminación RGB personalizable.",
+    "imagen": "/img/teclado.jpg"
+  },
+  {
+    "id": "mouse-16000",
+    "nombre": "Mouse Gamer 16000 DPI",
+    "precio": 29990,
+    "stock": 10,
+    "stockCritico": 2,
+    "categoria": "Accesorios",
+    "descripcion": "Sensor de alta precisión y 7 botones programables.",
+    "imagen": "/img/mouse.jpeg"
+  },
+  {
+    "id": "audifonos-71",
+    "nombre": "Audífonos Gamer 7.1",
+    "precio": 49990,
+    "stock": 10,
+    "stockCritico": 2,
+    "categoria": "Accesorios",
+    "descripcion": "Sonido envolvente con micrófono con cancelación de ruido.",
+    "imagen": "/img/audifonos.jpeg"
+  },
+  {
+    "id": "monitor-27",
+    "nombre": "Monitor Gamer 27\" 144Hz",
+    "precio": 219990,
+    "stock": 10,
+    "stockCritico": 2,
+    "categoria": "Computadores",
+    "descripcion": "Pantalla QHD con 1 ms de respuesta y 144Hz.",
+    "imagen": "/img/monitor.jpeg"
+  },
+  {
+    "id": "pc-ryzen",
+    "nombre": "PC Gamer Ryzen 7 + RTX",
+    "precio": 1299990,
+    "stock": 10,
+    "stockCritico": 2,
+    "categoria": "Computadores",
+    "descripcion": "Computador armado listo para jugar en alto rendimiento.",
+    "imagen": "/img/pc-gamer.jpg"
+  },
+  {
+    "id": "silla-ergonomica",
+    "nombre": "Silla Gamer Ergonómica",
+    "precio": 189990,
+    "stock": 10,
+    "stockCritico": 2,
+    "categoria": "Sillas Gamer",
+    "descripcion": "Respaldo reclinable, soporte lumbar y apoyabrazos 4D.",
+    "imagen": "/img/silla.jpeg"
+  },
+  {
+    "id": "mousepad-xl",
+    "nombre": "Mousepad XL Gamer",
+    "precio": 14990,
+    "stock": 10,
+    "stockCritico": 2,
+    "categoria": "Accesorios",
+    "descripcion": "Superficie extendida con base antideslizante y bordes cosidos.",
+    "imagen": "/img/mousepad.jpeg"
+  }
+]

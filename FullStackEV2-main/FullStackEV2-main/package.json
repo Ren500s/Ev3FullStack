@@ -1,0 +1,16 @@
+{
+  "dependencies": {
+    "react-router-dom": "^7.18.5"
+  },
+  "name": "level-up-gamer",
+  "private": true,
+  "scripts": {
+    "dev": "npm --prefix frontend run dev",
+    "build": "npm --prefix frontend run build",
+    "test": "npm --prefix frontend test",
+    "lint": "npm --prefix frontend run lint",
+    "preview": "npm --prefix frontend run preview",
+    "test:vitest": "npm --prefix frontend run test:vitest",
+    "test:watch": "npm --prefix frontend run test:watch"
+  }
+}

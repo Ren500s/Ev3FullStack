@@ -1,0 +1,27 @@
+.public-store { min-height:100vh; color:#fff; background:#000; font-family:Arial,Helvetica,sans-serif; }
+.public-store .store-header { background:#050505f5; border-bottom:1px solid #39ff14; }
+.public-store .store-logo { width:220px; max-width:100%; height:auto; }
+.public-store .store-header nav a { padding:8px 10px; color:#fff; text-decoration:none; border-radius:6px; }
+.public-store .store-header nav a.active, .public-store .store-header nav a:hover { color:#39ff14; background:#202020; }
+.public-store .store-home { background:linear-gradient(#0009,#000d),url('/img/fondo-inicio.png') center/cover; }
+.public-store .store-catalog { background:linear-gradient(#0008,#000b),url('/img/fondo-verde.png') center/cover; }
+.public-store .store-hero { min-height:620px; padding-top:50px; padding-bottom:50px; }
+.public-store .store-hero-content { max-width:850px; padding:50px 32px; background:#050505d9; border:1px solid #39ff1455; border-radius:18px; }
+.public-store .store-hero h1 { font-size:clamp(2.1rem,5vw,4rem); font-weight:800; line-height:1.15; }
+.public-store .store-hero h1 span { display:block; color:#fff; }
+.public-store .store-hero p { font-size:1.15rem; color:#d3d3d3; margin-bottom:28px; }
+.public-store .store-eyebrow { letter-spacing:3px; color:#39ff14; font-weight:700; }
+.public-store .store-card { background:#111; border:1px solid #39ff1466; border-radius:12px; overflow:hidden; box-shadow:0 0 16px #39ff141a; }
+.public-store .store-card img { display:block; width:100%; height:240px; object-fit:contain; background:#080808; padding:16px; }
+.public-store .store-card a { text-decoration:none; }
+.public-store .store-card p { color:#d3d3d3; }
+.public-store .store-card .store-category { color:#1e90ff; font-weight:700; }
+.public-store .store-card .store-price { color:#39ff14; font-size:1.3rem; font-weight:700; }
+.public-store .store-notice { position:sticky; top:12px; z-index:5; width:fit-content; max-width:100%; margin:0 auto 16px; background:#111; color:#39ff14; border-radius:8px; overflow-wrap:anywhere; }
+.public-store .store-notice:not(:empty) { padding:12px 20px; border:1px solid #39ff14; }
+.public-store footer h2 { font-size:1.3rem; }
+@media(max-width:600px) {
+  .public-store .store-hero { min-height:500px; }
+  .public-store .store-hero-content { padding:32px 18px; }
+  .public-store .store-header nav a { padding:8px; }
+}
