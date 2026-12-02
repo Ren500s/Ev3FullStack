@@ -23,6 +23,16 @@ public class Usuario {
     @Column(nullable = false)
     private String password;
 
+    @Column(unique = true, length = 12)
+    private String run;
+    private String apellidos;
+    private java.time.LocalDate fechaNacimiento;
+    private String region;
+    private String comuna;
+
+    @Column(length = 300)
+    private String direccion;
+
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     private Rol rol;
